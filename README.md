@@ -92,6 +92,12 @@ Postup pro návrhy změn najdete v [pravidlech přispívání](CONTRIBUTING.md).
 ## Malý tahák pro ukázku
 - [Kde co najdu v projektu](navody/kde-najdu-co.md)
 
+## Jak navrhnout změnu
+
+Konkrétní požadavek popište v issue.
+Úpravu připravte na samostatné větvi a otevřete pull request.
+Před sloučením zkontrolujte změněné soubory a výsledky kontrol.
+
 ## Studijní deník
 
 - 15.10.2026: Připravil jsem cvičný repozitář a jeho README.
