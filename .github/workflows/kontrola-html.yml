@@ -52,3 +52,18 @@ jobs:
 
           print("Zakladni kontrola HTML prosla.")
           PY
+      - name: Vytvorit zpravu o uspesne kontrole
+        run: |
+          mkdir -p vystupy
+          printf '%s\n' \
+            'Zakladni kontrola index.html prosla.' \
+            'Nejde o uplnou validaci HTML.' \
+            > vystupy/kontrola-html.txt
+
+      - name: Ulozit zpravu jako artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: zprava-kontrola-html
+          path: vystupy/kontrola-html.txt
+          retention-days: 7
+          if-no-files-found: error
