@@ -20,7 +20,7 @@ Nevkládám hesla, přístupové klíče ani skutečné osobní údaje.
 
 ## Jak s projektem pracovat
 
-Projekt je zatím ve fázi přípravy.
+Projekt je hotová, snad jsem se to všechno naučil...
 
 1. Otevřete tento repozitář.
 2. Přečtěte si soubor `README.md`.
@@ -31,7 +31,7 @@ Projekt je zatím ve fázi přípravy.
 - [x] Připravit úvodní dokumentaci.
 - [x] Vytvořit soubor index.html.
 - [x] Procvičit větve a kontrolu změn.
-- [ ] Publikovat cvičný web.
+- [x] Publikovat cvičný web.
 
 ## Ukázka budoucí stránky
 
@@ -46,6 +46,7 @@ Následující kód je pouze ukázka v dokumentaci:
 
 - [Dokumentace GitHubu](https://docs.github.com/)
 - [Můj cvičný repozitář](https://github.com/kamilvalek/github-vyuka)
+- [Výstup z GitHubu](https://kamilvalek.github.io/github-vyuka/)
 
 ## Co už dokážu
 
@@ -54,7 +55,6 @@ Následující kód je pouze ukázka v dokumentaci:
 
 ## Co projekt zatím neumí
 
-Web zatím není publikovaný.
 Repozitář nyní slouží především k procvičování dokumentace.
 
 ## Jak zaznamenávám změny
