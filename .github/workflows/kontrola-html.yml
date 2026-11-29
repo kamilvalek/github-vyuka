@@ -1,0 +1,54 @@
+name: Kontrola HTML
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Nacist soubory projektu
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Overit zaklady index.html
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          soubor = Path("index.html")
+          if not soubor.is_file():
+              raise SystemExit("CHYBA: Chybi index.html v koreni projektu.")
+
+          text = soubor.read_text(encoding="utf-8")
+
+          kontroly = {
+              "Deklarace HTML5": r"<!doctype\s+html\s*>",
+              "Oteviraci znacka html": r"<html\b[^>]*>",
+              "Zaviraci znacka html": r"</html\s*>",
+              "Neprazdny titulek": r"<title\b[^>]*>\s*[^<\s][^<]*</title\s*>",
+          }
+
+          chyby = []
+          for nazev, vzor in kontroly.items():
+              nalezeno = re.search(vzor, text, re.IGNORECASE) is not None
+              print(f"{'OK' if nalezeno else 'CHYBA'}: {nazev}")
+              if not nalezeno:
+                  chyby.append(nazev)
+
+          if chyby:
+              raise SystemExit("Kontrola neprosla.")
+
+          print("Zakladni kontrola HTML prosla.")
+          PY
